@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@import "@fontsource-variable/instrument-sans";
+@import "@fontsource/barlow-condensed/700.css";
+@import "@fontsource/barlow-condensed/800.css";
+
+@theme {
+  --color-canvas: #eef0f4;
+  --color-surface: #ffffff;
+  --color-well: #f5f6f9;
+  --color-sunken: #e2e5ec;
+  --color-ink: #1f2433;
+  --color-muted: #5b6275;
+  --color-line: #d3d8e2;
+  --color-focus: #2d5bff;
+  --color-danger: #c62828;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --animate-pop-in: pop-in 140ms ease-out;
+  --animate-fade-in: fade-in 120ms ease-out;
+  --animate-bar-in: bar-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes pop-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes bar-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@layer base {
+  body { @apply bg-canvas text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display font-extrabold; letter-spacing: normal; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+}
